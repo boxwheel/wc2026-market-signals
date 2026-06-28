@@ -1,0 +1,30 @@
+{
+  "description": "Alt-ratings computation: World Football Elo + Glicko-2 from historical international results",
+  "command": "python src/alt_ratings.py",
+  "code_repo": "https://github.com/boxwheel/wc2026-market-signals",
+  "data_source": "https://github.com/amirdaraee/world-cup-predictions (international_results.csv)",
+  "cutoff_date": "2026-06-10",
+  "n_historical_matches": 49405,
+  "wfe_params": {
+    "k": 40,
+    "half_life_days": 1825,
+    "start_rating": 1500,
+    "comp_weights": {"FIFA World Cup": 60, "World Cup qualification": 30, "Continental championship": 40, "Friendly": 15}
+  },
+  "glicko2_params": {
+    "tau": 0.5,
+    "eps": 1e-6,
+    "mu_0": 1500,
+    "phi_0": 350,
+    "sigma_0": 0.06,
+    "period_months": 3,
+    "n_periods": 1473
+  },
+  "seed": 0,
+  "python_packages": ["pandas", "numpy", "scikit-learn", "scipy", "matplotlib"],
+  "experiment_results": {
+    "exp05_wfe_glicko2_only": {"cv_logloss": 0.8580, "std": 0.1291, "delta_vs_baseline": 0.0243},
+    "exp04_market_elo_wfe_glicko2": {"cv_logloss": 0.8317, "std": 0.1182, "delta_vs_baseline": -0.002},
+    "exp07_market_wfe_glicko2": {"cv_logloss": 0.8425, "std": 0.111, "delta_vs_baseline": 0.0088}
+  }
+}
