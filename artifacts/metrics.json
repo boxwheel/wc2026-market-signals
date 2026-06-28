@@ -1,0 +1,69 @@
+{
+  "description": "Wave-2 Market & Alternative Signals experiments",
+  "elo_baseline": 0.8337,
+  "n_matches": 64,
+  "n_with_market_odds": 56,
+  "cv_protocol": "RepeatedStratifiedKFold(5 folds x 10 repeats, seed 0)",
+  "elapsed_seconds": 11.6,
+  "experiments": {
+    "exp01": {
+      "name": "Exp-01: Elo-logistic baseline (C=0.5, Wave-1 replication)",
+      "log_loss_mean": 0.8374,
+      "log_loss_std": 0.1141,
+      "accuracy": 0.625,
+      "delta_vs_baseline": 0.0037
+    },
+    "exp02": {
+      "name": "Exp-02: Market odds direct (56/64 Polymarket + Elo fallback)",
+      "log_loss": 0.8672,
+      "log_loss_cv_mean": 0.8668,
+      "log_loss_cv_std": 0.1216,
+      "accuracy": 0.625,
+      "delta_vs_baseline": 0.0335
+    },
+    "exp03": {
+      "name": "Exp-03: Market log-odds + Elo + host blend (CV logistic, C=0.1)",
+      "log_loss_mean": 0.837,
+      "log_loss_std": 0.1008,
+      "accuracy": 0.5781,
+      "delta_vs_baseline": 0.0033
+    },
+    "exp04": {
+      "name": "Exp-04: Market + Elo + WFE + Glicko-2 blend (CV logistic, C=0.1)",
+      "log_loss_mean": 0.8317,
+      "log_loss_std": 0.1182,
+      "accuracy": 0.5781,
+      "delta_vs_baseline": -0.002
+    },
+    "exp05": {
+      "name": "Exp-05: WFE + Glicko-2 only (alt ratings baseline, C=0.5)",
+      "log_loss_mean": 0.858,
+      "log_loss_std": 0.1291,
+      "accuracy": 0.6875,
+      "delta_vs_baseline": 0.0243
+    },
+    "exp06": {
+      "name": "Exp-06: Market log-odds only (CV logistic, C=0.5)",
+      "log_loss_mean": 0.8264,
+      "log_loss_std": 0.1487,
+      "accuracy": 0.5938,
+      "delta_vs_baseline": -0.0073
+    },
+    "exp07": {
+      "name": "Exp-07: Market + WFE + Glicko-2 (best blend, C=0.1)",
+      "log_loss_mean": 0.8425,
+      "log_loss_std": 0.111,
+      "accuracy": 0.5781,
+      "delta_vs_baseline": 0.0088
+    },
+    "exp08": {
+      "name": "Exp-08: Market + WFE + Glicko-2 (best C=0.1 from sweep)",
+      "log_loss_mean": 0.8425,
+      "log_loss_std": 0.111,
+      "accuracy": 0.5781,
+      "delta_vs_baseline": 0.0088
+    }
+  },
+  "best_experiment": "exp06",
+  "verdict": "FLAT"
+}

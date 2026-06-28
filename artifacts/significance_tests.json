@@ -1,0 +1,20 @@
+{
+  "head_to_head_56_matches": {
+    "market_logloss": 0.8162,
+    "elo_logloss_loocv": 0.851,
+    "market_advantage": 0.0348,
+    "t_stat": 0.7955,
+    "p_value": 0.4298
+  },
+  "cv_comparison_64_matches": {
+    "elo_ll_mean": 0.8374,
+    "elo_ll_std": 0.1141,
+    "market_ll_mean": 0.8264,
+    "market_ll_std": 0.1487,
+    "fold_diff_mean": 0.011,
+    "fold_diff_std": 0.096,
+    "t_stat": 0.8048,
+    "p_value": 0.4248,
+    "significance": "NOT SIGNIFICANT"
+  }
+}

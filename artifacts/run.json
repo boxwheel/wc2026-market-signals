@@ -1,0 +1,14 @@
+{
+  "command": "python3 src/run_all.py",
+  "data_source": "https://github.com/boxwheel/wc2026-trees-study (canonical)",
+  "odds_source": "https://github.com/amirdaraee/world-cup-predictions (Polymarket p_market)",
+  "alt_ratings_source": "international_results.csv (49,405 matches through 2026-06-10)",
+  "python_version": "3.12",
+  "sklearn_version": "latest",
+  "seed": 0,
+  "n_splits": 5,
+  "n_repeats": 10,
+  "cutoff_date_for_alt_ratings": "2026-06-10",
+  "n_matches_with_market_odds": 56,
+  "elapsed_seconds": 11.6
+}
